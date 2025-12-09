@@ -1,0 +1,21 @@
+{
+  "name": "PlanetRise",
+  "short_name": "PlanetRise",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0aff9d",
+  "description": "PlanetRise – Learn, Connect, Share and Improve your wellness, education and community impact.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

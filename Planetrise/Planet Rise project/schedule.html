@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlanetRise — Schedule Pickup</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+
+<body>
+  <!-- Loader -->
+  <div id="loader"><div class="leaf"></div></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo">PR</div>
+      <div class="brand-text"><strong>PlanetRise</strong><span>Schedule</span></div>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solution.html">Solutions</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="wellness.html">Wellness</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="schedule.html" class="active">Schedule</a></li>
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌗</button>
+      <button id="menu-toggle" class="icon-btn menu">☰</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container fade-in">
+
+    <!-- Pickup Form -->
+    <section class="card">
+      <h2>Waste Pickup & Recycling</h2>
+      <p class="muted">Schedule a pickup and help keep your community clean 🌱</p>
+
+      <div class="grid">
+        <form id="pickup-form" class="card">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+
+          <label>Pickup Address</label>
+          <input type="text" id="address" placeholder="Enter address" required>
+
+          <label>Waste Type</label>
+          <select id="waste-type" required>
+            <option value="">Select type</option>
+            <option value="Plastic">Plastic</option>
+            <option value="Metal">Metal</option>
+            <option value="Paper">Paper</option>
+            <option value="Food Waste">Food Waste</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label>Pickup Date</label>
+          <input type="date" id="date" required>
+
+          <label>Additional Message</label>
+          <textarea id="message" rows="3" placeholder="Optional..."></textarea>
+
+          <button class="btn primary" type="submit">Submit Request</button>
+        </form>
+
+        <!-- Agents -->
+        <div class="card">
+          <h3>Available Pickup Agents</h3>
+
+          <div class="card">
+            <strong>🚛 Hannah</strong>
+            <p class="muted">Downtown / West City</p>
+            <p>Email: hannah.pickup@impacthub.org</p>
+          </div>
+
+          <div class="card">
+            <strong>🚛 Busayo</strong>
+            <p class="muted">East City / Suburbs</p>
+            <p>Email: busayo.pickup@impacthub.org</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Requests -->
+    <section class="card">
+      <h3>Your Pickup Requests</h3>
+      <div id="request-list" class="grid"></div>
+    </section>
+
+    <footer class="footer">© 2026 PlanetRise — Built by <strong>Alfred</strong></footer>
+  </main>
+
+  <!-- PAGE JS -->
+  <script>
+    const form = document.getElementById('pickup-form');
+    const list = document.getElementById('request-list');
+
+    function loadRequests() {
+      const data = JSON.parse(localStorage.getItem('pickupRequests')) || [];
+      list.innerHTML = "";
+
+      if (data.length === 0) {
+        list.innerHTML = "<p class='muted'>No pickup requests yet.</p>";
+        return;
+      }
+
+      data.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = "card";
+        div.innerHTML = `
+          <h4>${item.name}</h4>
+          <p><strong>Address:</strong> ${item.address}</p>
+          <p><strong>Waste:</strong> ${item.type}</p>
+          <p><strong>Date:</strong> ${item.date}</p>
+          <p class="muted">${item.message || "No message"}</p>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+
+      const request = {
+        name: document.getElementById('name').value,
+        address: document.getElementById('address').value,
+        type: document.getElementById('waste-type').value,
+        date: document.getElementById('date').value,
+        message: document.getElementById('message').value
+      };
+
+      const saved = JSON.parse(localStorage.getItem('pickupRequests')) || [];
+      saved.push(request);
+      localStorage.setItem('pickupRequests', JSON.stringify(saved));
+
+      form.reset();
+      loadRequests();
+      alert("Pickup scheduled successfully!");
+    });
+
+    loadRequests();
+  </script>
+
+</body>
+</html>

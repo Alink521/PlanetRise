@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edit Profile — PlanetRise</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+
+<body>
+  <div id="loader"><div class="leaf"></div></div>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">PR</div>
+      <div class="brand-text">
+        <strong>PlanetRise</strong>
+        <span>Edit Profile</span>
+      </div>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="profile.html">Back</a></li>
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌗</button>
+      <button id="menu-toggle" class="icon-btn menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container fade-in">
+
+    <section class="auth-card card">
+      <h2>Edit Profile</h2>
+      <p class="muted">Update your information</p>
+
+      <form id="edit-profile-form">
+
+        <label>Name</label>
+        <input type="text" id="edit-name" required />
+
+        <label>Email</label>
+        <input type="email" id="edit-email" required />
+
+        <label>Avatar Letter (A–Z)</label>
+        <input type="text" id="edit-avatar" maxlength="1" required />
+
+        <label>Bio (Optional)</label>
+        <textarea id="edit-bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+
+        <button class="btn primary full" type="submit">Save Changes</button>
+
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">© 2026 PlanetRise • Built by Alfred</footer>
+
+</body>
+</html>

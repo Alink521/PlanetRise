@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features | Global Impact Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+<body>
+  <!-- 🌱 Loader -->
+  <div id="loader">
+    <div class="leaf"></div>
+  </div>
+
+  <!-- 🌍 Navigation -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Global Impact Hub</h1>
+      <button id="menu-toggle">☰</button>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html" class="active">Features</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><button id="theme-toggle">🌙</button></li>
+
+<section class="features" id="features">
+  <h2>How Apps Solve Global Problems</h2>
+  <p>Explore innovative app ideas that address real-world challenges.</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>EcoTrack 🌱</h3>
+      <p>Track carbon footprints, conserve water, and promote sustainability goals.</p>
+    </div>
+
+    <a href="https://www.mayoclinic.org/appointments" target="_blank" class="feature-card">
+      <h3>TeleCare 🏥</h3>
+      <p>Access remote health consultations and symptom checkers anywhere.</p>
+    </a>
+
+    <a href="https://www.linkedin.com/learning/" target="_blank" class="feature-card">
+      <h3>LearnLoop 🎓</h3>
+      <p>Join online courses, mentorships, and global skill development programs.</p>
+    </a>
+
+    <a href="https://www.indeed.com" target="_blank" class="feature-card">
+      <h3>JobLink 💼</h3>
+      <p>Connect to verified micro-gigs, local employers, and career growth tools.</p>
+    </a>
+
+    <a href="https://www.headspace.com/" target="_blank" class="feature-card">
+      <h3>MindSpace 🧠</h3>
+      <p>Access mental wellness tools, daily exercises, and emotional support groups.</p>
+    <script src="script.js"></script>

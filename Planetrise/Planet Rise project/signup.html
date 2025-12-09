@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>PlanetRise — Sign Up</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="auth.js"></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+
+<body>
+  <div id="loader"><div class="leaf"></div></div>
+
+  <main class="auth-container">
+    <div class="auth-card card fade-in">
+      <h2 class="center">Create Account</h2>
+      <p class="muted center">Join PlanetRise today</p>
+
+      <form id="signup-form">
+        <label>Name</label>
+        <input type="text" id="signup-name" required>
+
+        <label>Email</label>
+        <input type="email" id="signup-email" required>
+
+        <label>Password</label>
+        <input type="password" id="signup-password" required>
+
+        <button class="btn primary full" type="submit">Sign Up</button>
+      </form>
+
+      <p class="muted center small">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

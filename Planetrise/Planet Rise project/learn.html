@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PlanetRise — Learn</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+<body>
+  <div id="loader"><div class="leaf"></div></div>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">PR</div>
+      <div class="brand-text"><strong>PlanetRise</strong><span>Learning</span></div>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solution.html">Solutions</a></li>
+        <li><a href="learn.html" class="active">Learn</a></li>
+        <li><a href="wellness.html">Wellness</a></li>
+        <li><a href="connect.html">Connect</a></li>
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌗</button>
+      <button id="menu-toggle" class="icon-btn menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container fade-in">
+    <section class="learn-hero card">
+      <h2>LearnLoop — Courses</h2>
+      <p class="muted">Interactive lessons across STEM, Climate, Health & Skills. Offline downloads supported (demo).</p>
+
+      <div class="grid">
+        <div class="card">
+          <h4>Intro to Climate Science</h4>
+          <p class="muted">10 lessons • 3 hours</p>
+          <button class="btn primary open-lesson" data-lesson="climate">Open Lesson</button>
+        </div>
+        <div class="card">
+          <h4>Basics of Coding</h4>
+          <p class="muted">8 lessons • 4 hours</p>
+          <button class="btn primary open-lesson" data-lesson="coding">Open Lesson</button>
+        </div>
+        <div class="card">
+          <h4>Nutrition & Food Safety</h4>
+          <p class="muted">6 lessons • 2 hours</p>
+          <button class="btn primary open-lesson" data-lesson="food">Open Lesson</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- lesson modal -->
+    <div id="lesson-modal" class="modal">
+      <button class="close" id="close-lesson">✕</button>
+      <h3 id="lesson-title">Lesson</h3>
+      <p id="lesson-desc" class="muted">Lesson content preview (demo).</p>
+      <div class="lesson-actions">
+        <button class="btn outline" id="download-lesson">Download</button>
+        <button class="btn primary" id="complete-lesson">Mark Complete</button>
+      </div>
+    </div>
+
+    <footer class="footer">© 2026 PlanetRise • Built by Alfred</footer>
+  </main>
+
+  <script>
+    // ===== LESSON MODAL LOGIC =====
+    const openBtns = document.querySelectorAll('.open-lesson');
+    const lessonModal = document.getElementById('lesson-modal');
+    const closeLesson = document.getElementById('close-lesson');
+    const lessonTitle = document.getElementById('lesson-title');
+    const lessonDesc = document.getElementById('lesson-desc');
+    const completeBtn = document.getElementById('complete-lesson');
+    const downloadBtn = document.getElementById('download-lesson');
+
+    const lessons = {
+      climate: {
+        title: 'Intro to Climate Science',
+        desc: 'Learn about climate systems, global warming, and sustainable solutions. Demo content only.'
+      },
+      coding: {
+        title: 'Basics of Coding',
+        desc: 'Learn programming fundamentals with simple exercises. Demo content only.'
+      },
+      food: {
+        title: 'Nutrition & Food Safety',
+        desc: 'Understand healthy eating, food storage, and safety tips. Demo content only.'
+      }
+    };
+
+    openBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.lesson;
+        lessonTitle.textContent = lessons[key].title;
+        lessonDesc.textContent = lessons[key].desc;
+        lessonModal.classList.add('show');
+      });
+    });
+
+    closeLesson.addEventListener('click', () => {
+      lessonModal.classList.remove('show');
+    });
+
+    // ===== MARK COMPLETE =====
+    completeBtn.addEventListener('click', () => {
+      const lesson = lessonTitle.textContent;
+      let completed = JSON.parse(localStorage.getItem('completedLessons')) || [];
+      if(!completed.includes(lesson)) completed.push(lesson);
+      localStorage.setItem('completedLessons', JSON.stringify(completed));
+      alert(`Lesson "${lesson}" marked as complete ✔`);
+    });
+
+    // ===== DOWNLOAD (DEMO) =====
+    downloadBtn.addEventListener('click', () => {
+      alert('Download started (demo) 📥');
+    });
+
+    // ===== LOAD COMPLETED LESSONS =====
+    window.addEventListener('DOMContentLoaded', () => {
+      const completed = JSON.parse(localStorage.getItem('completedLessons')) || [];
+      if(completed.length) console.log('Completed lessons:', completed);
+    });
+  </script>
+
+</body>
+</html>

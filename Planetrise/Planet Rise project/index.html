@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PlanetRise — Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+<body>
+  <div id="loader"><div class="leaf"></div></div>
+
+  <header class="header">
+    <div class="brand"><div class="logo">PR</div><div class="brand-text"><strong>PlanetRise</strong><span>Design • Learn • Heal • Share</span></div></div>
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="solution.html">Solutions</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="wellness.html">W<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlanetRise — Schedule Pickup</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <!-- Loader -->
+  <div id="loader"><div class="leaf"></div></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo">PR</div>
+      <div class="brand-text"><strong>PlanetRise</strong><span>Schedule</span></div>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solution.html">Solutions</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="wellness.html">Wellness</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="schedule.html" class="active">Schedule</a></li>
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌗</button>
+      <button id="menu-toggle" class="icon-btn menu">☰</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container fade-in">
+
+    <!-- Pickup Form -->
+    <section class="card">
+      <h2>Waste Pickup & Recycling</h2>
+      <p class="muted">Schedule a pickup and help keep your community clean 🌱</p>
+
+      <div class="grid">
+        <form id="pickup-form" class="card">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+
+          <label>Pickup Address</label>
+          <input type="text" id="address" placeholder="Enter address" required>
+
+          <label>Waste Type</label>
+          <select id="waste-type" required>
+            <option value="">Select type</option>
+            <option value="Plastic">Plastic</option>
+            <option value="Metal">Metal</option>
+            <option value="Paper">Paper</option>
+            <option value="Food Waste">Food Waste</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label>Pickup Date</label>
+          <input type="date" id="date" required>
+
+          <label>Additional Message</label>
+          <textarea id="message" rows="3" placeholder="Optional..."></textarea>
+
+          <button class="btn primary" type="submit">Submit Request</button>
+        </form>
+
+        <!-- Agents -->
+        <div class="card">
+          <h3>Available Pickup Agents</h3>
+
+          <div class="card">
+            <strong>🚛 Hannah</strong>
+            <p class="muted">Downtown / West City</p>
+            <p>Email: hannah.pickup@impacthub.org</p>
+          </div>
+
+          <div class="card">
+            <strong>🚛 Busayo</strong>
+            <p class="muted">East City / Suburbs</p>
+            <p>Email: busayo.pickup@impacthub.org</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Requests -->
+    <section class="card">
+      <h3>Your Pickup Requests</h3>
+      <div id="request-list" class="grid"></div>
+    </section>
+
+    <footer class="footer">© 2026 PlanetRise — Built by Alfred</footer>
+  </main>
+
+  <!-- PAGE JS -->
+  <script>
+    const form = document.getElementById('pickup-form');
+    const list = document.getElementById('request-list');
+
+    function loadRequests() {
+      const data = JSON.parse(localStorage.getItem('pickupRequests')) || [];
+      list.innerHTML = "";
+
+      if (data.length === 0) {
+        list.innerHTML = "<p class='muted'>No pickup requests yet.</p>";
+        return;
+      }
+
+      data.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = "card";
+        div.innerHTML = `
+          <h4>${item.name}</h4>
+          <p><strong>Address:</strong> ${item.address}</p>
+          <p><strong>Waste:</strong> ${item.type}</p>
+          <p><strong>Date:</strong> ${item.date}</p>
+          <p class="muted">${item.message || "No message"}</p>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+
+      const request = {
+        name: document.getElementById('name').value,
+        address: document.getElementById('address').value,
+        type: document.getElementById('waste-type').value,
+        date: document.getElementById('date').value,
+        message: document.getElementById('message').value
+      };
+
+      const saved = JSON.parse(localStorage.getItem('pickupRequests')) || [];
+      saved.push(request);
+      localStorage.setItem('pickupRequests', JSON.stringify(saved));
+
+      form.reset();
+      loadRequests();
+      alert("Pickup scheduled successfully!");
+    });
+
+    loadRequests();
+  </script>
+
+</body>
+</html>
+ellness</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="connect.html">Connect</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+      </ul>
+    </nav>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn" title="Toggle theme">🌗</button>
+      <button id="menu-toggle" class="icon-btn menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Design. Learn. Heal. Feed. Change.</h1>
+        <p class="lead">PlanetRise brings learning, telehealth, food-share coordination, mental wellness and eco actions into one platform — built to reduce real problems worldwide.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="solution.html">Explore Solutions</a>
+          <a class="btn outline" href="learn.html">Start Learning</a>
+          <a class="btn primary" href="schedule.html">Schedule Pickup</a>
+        </div>
+        <div class="kpis">
+          <span class="badge">1,245 meals rescued</span>
+          <span class="badge">3,920 kg CO₂ reduced</span>
+          <span class="badge">1,220 points (you)</span>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="device card">
+          <div class="device-title">Dashboard preview</div>
+          <div class="meter"><div class="meter-fill" style="width:45%"></div></div>
+          <div class="device-mini">Next: TeleCare 09:30 • Pickup 14:00</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="features">
+      <h2>Built-in Modules</h2>
+      <p class="muted">All modules are integrated — use them without leaving PlanetRise.</p>
+
+      <div class="grid">
+        <a class="feature card" href="learn.html"><h3>📚 LearnLoop</h3><p>Free courses: Science, Coding, Climate & Life skills.</p></a>
+        <a class="feature card" href="wellness.html"><h3>🧠 MindSpace</h3><p>Mood tracker, guided exercises, peer groups.</p></a>
+        <a class="feature card" href="solution.html"><h3>🍽 FoodShare</h3><p>Donate surplus, schedule pickups, redistribute to shelters.</p></a>
+        <a class="feature card" href="solution.html#telecare"><h3>🏥 TeleCare</h3><p>Symptom checker & virtual consults (demo).</p></a>
+        <a class="feature card" href="solution.html#eco"><h3>🌿 EcoTrack</h3><p>Carbon calculator, waste pickups, redeemable rewards.</p></a>
+        <a class="feature card" href="connect.html"><h3>🤝 Connect</h3><p>Volunteer, partner, donate or join missions near you.</p></a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© 2026 PlanetRise • Built by <strong>Alfred</strong></div>
+    </footer>
+  </main>
+
+  <!-- schedule quick modal (shared) -->
+  <div id="schedule-modal" class="modal" aria-hidden="true">
+    <button class="close" id="close-sched">✕</button>
+    <h3>Schedule Pickup (demo)</h3>
+    <div class="form-grid">
+      <select id="sched-agent"><option value="">Choose agent</option><option value="hanah">Hanah</option><option value="busayo">Busayo</option></select>
+      <select id="sched-type"><option value="">Waste type</option><option value="plastic">Plastic</option><option value="food">Food</option></select>
+      <input id="sched-date" type="date" />
+      <input id="sched-time" type="time" />
+      <input id="sched-addr" placeholder="Address (demo)" />
+      <button id="book-sched" class="btn primary">Request Pickup</button>
+      <div id="sched-msg" class="muted"></div>
+    </div>
+  </div>
+</body>
+</html>

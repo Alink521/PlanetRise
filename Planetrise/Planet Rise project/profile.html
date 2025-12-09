@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PlanetRise — Profile</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+
+<body>
+  <div id="loader"><div class="leaf"></div></div>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">PR</div>
+      <div class="brand-text">
+        <strong>PlanetRise</strong>
+        <span>Profile</span>
+      </div>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solution.html">Solutions</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="wellness.html">Wellness</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="connect.html">Connect</a></li>
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌗</button>
+      <button id="menu-toggle" class="icon-btn menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container fade-in">
+
+    <section class="card profile-card">
+      <div class="profile-top">
+        <div id="profile-avatar" class="avatar big-avatar">A</div>
+
+        <div>
+          <h2 id="profile-name">User</h2>
+          <p id="profile-email" class="muted">email@example.com</p>
+        </div>
+      </div>
+
+      <div class="profile-stats grid">
+        <div class="card small-card">
+          <h4>Points</h4>
+          <div id="profile-points" class="big">0</div>
+        </div>
+        <div class="card small-card">
+          <h4>Badges</h4>
+          <div id="profile-badges" class="big">0</div>
+        </div>
+        <div class="card small-card">
+          <h4>Lessons</h4>
+          <div id="profile-lessons" class="big">0</div>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <a href="edit-profile.html" class="btn primary">Edit Profile</a>
+        <button class="btn outline" id="logout-btn">Logout</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">© 2026 PlanetRise • Built by Alfred</footer>
+</body>
+</html>

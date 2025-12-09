@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PlanetRise — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+<body>
+  <div id="loader"><div class="leaf"></div></div>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">PR</div>
+      <div class="brand-text"><strong>PlanetRise</strong><span>Dashboard</span></div>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solution.html">Solutions</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="wellness.html">Wellness</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="connect.html">Connect</a></li>
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌗</button>
+      <button id="menu-toggle" class="icon-btn menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container fade-in">
+    <section class="dash-top">
+      <div class="dash-left card">
+        <div class="profile">
+          <div class="avatar">A</div>
+          <div>
+            <div class="name">Alfred</div>
+            <div class="muted">PlanetRise Member</div>
+          </div>
+        </div>
+        <div class="points">Points <strong id="points">1,220</strong></div>
+        <div class="badges">
+          <span class="badge">Eco Hero</span>
+          <span class="badge">Top Learner</span>
+        </div>
+      </div>
+
+      <div class="dash-right card">
+        <h3>Today</h3>
+        <ul class="muted" id="today-list">
+          <li>09:30 — TeleCare (Dr. Adebayo)</li>
+          <li>14:00 — Pickup (Hanah)</li>
+          <li>Complete — Lesson 3: Intro to Coding</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat card">
+        <h4>CO₂ Reduced</h4>
+        <div class="big" id="co2">0 kg</div>
+      </div>
+      <div class="stat card">
+        <h4>Meals Rescued</h4>
+        <div class="big" id="meals">0</div>
+      </div>
+      <div class="stat card">
+        <h4>Local Pickups</h4>
+        <div class="big" id="pickups">0</div>
+      </div>
+    </section>
+
+    <section class="activities">
+      <h3>Recent Activity</h3>
+      <div class="grid" id="recent-activity">
+        <!-- Activity cards will load here dynamically -->
+      </div>
+    </section>
+
+    <footer class="footer">© 2026 PlanetRise • Built by <strong>Alfred</strong></footer>
+  </main>
+
+  <script>
+    // ===== DASHBOARD LIVE DATA =====
+
+    // Simulated localStorage data
+    const completedLessons = JSON.parse(localStorage.getItem('completedLessons')) || [];
+    const wellnessEntries = JSON.parse(localStorage.getItem('moodJournal')) || [];
+    const pickups = JSON.parse(localStorage.getItem('scheduledPickups')) || [];
+
+    // Stats
+    document.getElementById('co2').textContent = `${completedLessons.length * 50} kg`; // example CO₂ saved
+    document.getElementById('meals').textContent = wellnessEntries.length * 2; // meals "rescued"
+    document.getElementById('pickups').textContent = pickups.length;
+
+    // Recent activity feed
+    const activityDiv = document.getElementById('recent-activity');
+    const activities = [];
+
+    completedLessons.slice(-3).forEach(lesson => {
+      activities.push({title:'Progress', desc:`You completed ${lesson}`});
+    });
+
+    pickups.slice(-3).forEach(pick => {
+      activities.push({title:'Pickup', desc:`Pickup scheduled at ${pick.date || 'unknown'}`});
+    });
+
+    wellnessEntries.slice(-3).forEach(entry => {
+      activities.push({title:'Wellness', desc:`Mood journal: ${entry.mood}`});
+    });
+
+    activities.reverse().forEach(a => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<strong>${a.title}</strong><p class="muted">${a.desc}</p>`;
+      activityDiv.appendChild(card);
+    });
+
+    // Animate stats numbers
+    function animateNumber(el, target) {
+      let start = 0;
+      const duration = 800;
+      const stepTime = Math.abs(Math.floor(duration / target));
+      const timer = setInterval(() => {
+        start += 1;
+        el.textContent = start;
+        if(start >= target) clearInterval(timer);
+      }, stepTime);
+    }
+
+    animateNumber(document.getElementById('co2'), completedLessons.length * 50);
+    animateNumber(document.getElementById('meals'), wellnessEntries.length * 2);
+    animateNumber(document.getElementById('pickups'), pickups.length);
+
+  </script>
+</body>
+</html>

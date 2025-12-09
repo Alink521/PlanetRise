@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlanetRise — Solutions</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader"><div class="leaf"></div></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo">PR</div>
+      <div class="brand-text"><strong>PlanetRise</strong><span>Solutions</span></div>
+    </div>
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solution.html" class="active">Solutions</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="wellness.html">Wellness</a></li>
+        <li><a href="connect.html">Connect</a></li>
+      </ul>
+    </nav>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌗</button>
+      <button id="menu-toggle" class="icon-btn menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <main class="container fade-in">
+    <section class="solution-hero card">
+      <h2>PlanetRise Solutions</h2>
+      <p class="muted">Practical ways to protect the planet and improve daily habits.</p>
+
+      <div class="grid">
+        <div class="card" data-id="energy">
+          <h3>Energy Saving</h3>
+          <p class="muted">Reduce electricity consumption and adopt sustainable habits.</p>
+          <button class="btn primary open-btn">View Tips</button>
+        </div>
+        <div class="card" data-id="waste">
+          <h3>Waste Management</h3>
+          <p class="muted">Recycle, reuse, and reduce waste in creative ways.</p>
+          <button class="btn primary open-btn">View Tips</button>
+        </div>
+        <div class="card" data-id="water">
+          <h3>Water Conservation</h3>
+          <p class="muted">Save water and protect clean water sources.</p>
+          <button class="btn primary open-btn">View Tips</button>
+        </div>
+        <div class="card" data-id="transport">
+          <h3>Eco-Friendly Transport</h3>
+          <p class="muted">Cut emissions by using greener transport alternatives.</p>
+          <button class="btn primary open-btn">View Tips</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+      <div class="modal-content card">
+        <span class="close">&times;</span>
+        <h3 id="modal-title"></h3>
+        <ul id="modal-list"></ul>
+      </div>
+    </div>
+
+    <footer class="footer">© 2026 PlanetRise • Built by <strong>Alfred</strong></footer>
+  </main>
+
+  <script>
+    // Solution page JS - modal and localStorage
+    const openBtns = document.querySelectorAll('.open-btn');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.querySelector('.close');
+    const modalTitle = document.getElementById('modal-title');
+    const modalList = document.getElementById('modal-list');
+
+    const tips = {
+      energy: ['Turn off lights when not in use', 'Use energy-efficient bulbs', 'Unplug devices'],
+      waste: ['Separate recyclables', 'Compost food waste', 'Use reusable bags'],
+      water: ['Fix leaks promptly', 'Shorter showers', 'Use water-efficient fixtures'],
+      transport: ['Walk or cycle', 'Use public transport', 'Carpool when possible']
+    };
+
+    openBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.parentElement.dataset.id;
+        modalTitle.textContent = btn.parentElement.querySelector('h3').textContent;
+        modalList.innerHTML = tips[id].map(t => `<li>${t}</li>`).join('');
+        modal.classList.add('show');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('show');
+    });
+  </script>
+</body>
+</html>

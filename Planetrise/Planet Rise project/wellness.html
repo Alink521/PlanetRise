@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PlanetRise — Wellness</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+<body>
+  <div id="loader"><div class="leaf"></div></div>
+  <header class="header">
+    <div class="brand"><div class="logo">PR</div><div class="brand-text"><strong>PlanetRise</strong><span>Wellness</span></div></div>
+    <nav><ul id="nav-links"><li><a href="index.html">Home</a></li><li><a href="solution.html">Solutions</a></li><li><a href="learn.html">Learn</a></li><li><a href="wellness.html" class="active">Wellness</a></li><li><a href="connect.html">Connect</a></li></ul></nav>
+    <div class="controls"><button id="theme-toggle" class="icon-btn">🌗</button><button id="menu-toggle" class="icon-btn menu">☰</button></div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>MindSpace — Mental Wellness</h2>
+      <p class="muted">Mood tracker, short guided sessions, and safe peer groups (demo).</p>
+
+      <div class="grid">
+        <div class="card"><h4>Mood Journal</h4><p class="muted">Quick daily check-in to track feelings over time.</p><button class="btn primary" id="open-journal">Open Journal</button></div>
+        <div class="card"><h4>Guided Meditation</h4><p class="muted">3–10 minute audio sessions for focus and calm.</p><button class="btn primary" id="play-meditation">Play</button></div>
+        <div class="card"><h4>Peer Support</h4><p class="muted">Join anonymous groups to share struggles & wins.</p><button class="btn primary" id="join-group">Join</button></div>
+      </div>
+    </section>
+
+    <footer class="footer">© 2026 PlanetRise • Built by <strong>Alfred</strong></footer>
+  </main>
+</body>
+</html>

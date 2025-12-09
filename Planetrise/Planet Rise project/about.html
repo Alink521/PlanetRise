@@ -1,0 +1,96 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Global Impact Hub</title>
+  <link rel="stylesheet" href="style.css" /><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+<body>
+  <!-- 🌿 Loader -->
+  <div id="loader">
+    <div class="leaf"></div>
+  </div>
+
+  <!-- 🌍 Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Global Impact Hub</h1>
+      <button id="menu-toggle">☰</button>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><button id="theme-toggle">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🌱 About Section -->
+  <section class="about fade-in">
+    <h2>About Global Impact Hub</h2>
+    <p class="about-intro">
+      Global Impact Hub is a youth-driven platform that empowers people to take meaningful action toward solving global problems — from climate change to education, health, and mental well-being.  
+      Our mission is to make innovation accessible to everyone.
+    </p>
+  </section>
+
+  <!-- 💡 Mission & Vision -->
+  <section class="mission fade-in">
+    <div class="mission-container">
+      <div class="mission-card">
+        <h3>🌍 Our Mission</h3>
+        <p>To inspire and equip young people to develop creative, sustainable, and tech-powered solutions to real-world challenges.</p>
+      </div>
+      <div class="mission-card">
+        <h3>🚀 Our Vision</h3>
+        <p>A future where every idea can grow into an impact — a connected world built on innovation, empathy, and shared purpose.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 👥 Team Section -->
+  <section class="team fade-in">
+    <h2>Meet the Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="https://via.placeholder.com/150" alt="Alfred - Founder">
+        <h3>Alfred</h3>
+        <p>Founder & Lead Innovator</p>
+      </div>
+      <div class="team-card">
+        <img src="https://via.placeholder.com/150" alt="Hannah - Field Agent">
+        <h3>Hannah</h3>
+        <p>Community Pickup Agent</p>
+      </div>
+      <div class="team-card">
+        <img src="https://via.placeholder.com/150" alt="Busayo - Logistics">
+        <h3>Busayo</h3>
+        <p>Operations & Outreach</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📅 CTA to Schedule -->
+  <section class="cta fade-in">
+    <h2>Ready to Take Action?</h2>
+    <p>Join our movement to reduce waste, empower youth, and build a sustainable planet.</p>
+    <a href="schedule.html" class="cta-btn">Schedule a Pickup</a>
+  </section>
+
+  <!-- 🌎 Footer -->
+  <footer>
+    <p>© 2025 Global Impact Hub | Designed by Alfred 💡</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

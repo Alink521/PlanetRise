@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlanetRise — Connect</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0aff9d">
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader"><div class="leaf"></div></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo">PR</div>
+      <div class="brand-text"><strong>PlanetRise</strong><span>Connect</span></div>
+    </div>
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solution.html">Solutions</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="wellness.html">Wellness</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="connect.html" class="active">Connect</a></li>
+      </ul>
+    </nav>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌗</button>
+      <button id="menu-toggle" class="icon-btn menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container fade-in">
+    <section class="connect-hero card">
+      <h2>PlanetRise Connect</h2>
+      <p class="muted">Stay connected with the community and collaborate on eco-friendly projects.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Community Feed</h3>
+          <textarea id="feed-input" placeholder="Share your eco-tip..."></textarea>
+          <button id="post-tip" class="btn primary">Post Tip</button>
+          <div id="feed-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Collaborate</h3>
+          <button id="find-partners" class="btn primary">Find Partners</button>
+          <ul id="partners-list"></ul>
+        </div>
+
+        <div class="card">
+          <h3>Events & Meetups</h3>
+          <ul id="events-list">
+            <li>🌿 Community Clean-Up — Jan 15, 2026</li>
+            <li>📘 Recycling Workshop — Jan 22, 2026</li>
+            <li>🌱 Tree Planting — Jan 29, 2026</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">© 2026 PlanetRise • Built by <strong>Alfred</strong></footer>
+  </main>
+
+  <script>
+    // --- Community Feed ---
+    const postBtn = document.getElementById('post-tip');
+    const feedInput = document.getElementById('feed-input');
+    const feedList = document.getElementById('feed-list');
+
+    function loadFeed() {
+      const feed = JSON.parse(localStorage.getItem('communityFeed')) || [];
+      feedList.innerHTML = '';
+      feed.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'card feed-item';
+        div.innerHTML = `<p>${item.text}</p><span class="muted">${item.date}</span>`;
+        feedList.prepend(div);
+      });
+    }
+
+    postBtn.addEventListener('click', () => {
+      const text = feedInput.value.trim();
+      if(!text) return alert('Please write something.');
+      const feed = JSON.parse(localStorage.getItem('communityFeed')) || [];
+      feed.unshift({text, date: new Date().toLocaleString()});
+      localStorage.setItem('communityFeed', JSON.stringify(feed));
+      feedInput.value = '';
+      loadFeed();
+    });
+
+    loadFeed();
+
+    // --- Partner Search ---
+    const findPartnersBtn = document.getElementById('find-partners');
+    const partnersList = document.getElementById('partners-list');
+    const demoPartners = ['Alice 🌿', 'Bayo 🌱', 'Chloe 🌳', 'David 🌻'];
+
+    findPartnersBtn.addEventListener('click', () => {
+      partnersList.innerHTML = '';
+      demoPartners.forEach(name => {
+        const li = document.createElement('li');
+        li.textContent = name;
+        partnersList.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>
